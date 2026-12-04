@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, request, jsonify
 from PIL import Image
 from transformers import BlipProcessor, BlipForConditionalGeneration
@@ -66,4 +68,4 @@ def index():
     return jsonify(message="Image Captioning Backend is running!")
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000) # Ensure it runs on port 5000
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1", port=5000) # Enable debug only with explicit local opt-in
